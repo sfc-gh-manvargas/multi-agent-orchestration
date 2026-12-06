@@ -418,7 +418,7 @@ STORY = [
                  "<code>R_ROUTER</code> is the root. <code>WHEN SYSTEM$STREAM_HAS_DATA</code> skips the run, at no warehouse cost, when no new notes arrived.",
                  "<code>AI_CLASSIFY(note_text, [labels]):labels[0]</code> picks one label per note and stores it in <code>ROUTED.route</code>. That column is the fan-out.",
                  "<code>S_REGISTRATION</code> and <code>S_ESCALATION</code> are both <code>AFTER R_ROUTER</code>, so they run at the same time, each filtering <code>WHERE route = '&lt;its label&gt;'</code>.",
-                 "<code>A_REDUCE</code> waits for both branches and runs <code>AI_AGG</code> per patient. <code>D_DECIDE</code> then calls <code>AI_COMPLETE</code> with <code>snowflake-decision</code> (Private Preview) to pick review or routine, with probabilities you can route on.",
+                 "<code>A_REDUCE</code> waits for both branches and runs <code>AI_AGG</code> per patient. <code>D_DECIDE</code> then calls <code>AI_COMPLETE</code> with <code>snowflake-decision</code> (PrPr) to pick review or routine, with probabilities you can route on.",
                  "In the task-graph file, <code>AFTER T_SUMMARY, T_CODING</code> is the fan-in barrier.",
              ],
              "files": ["parallel/ai-functions/01_router_specialists_reducer.sql", "parallel/cortex-agents/03_parallel_task_graph.sql"]},

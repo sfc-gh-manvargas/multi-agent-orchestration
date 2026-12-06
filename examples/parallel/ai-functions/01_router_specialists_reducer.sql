@@ -36,7 +36,7 @@ AS
     FROM CLINICAL_DB.OPS.AGENT_OUT
    GROUP BY patient_id;
 
--- DECISION (after fan-in): snowflake-decision (Private Preview) scores each merged digest
+-- DECISION (after fan-in): snowflake-decision (PrPr) scores each merged digest
 -- and returns a choice with probabilities, so you can route on confidence.
 -- Argument shape below is UNVERIFIED; check "Snowflake Decision with AI_COMPLETE" in the docs.
 CREATE OR REPLACE TASK CLINICAL_DB.OPS.D_DECIDE WAREHOUSE = XS_WH AFTER CLINICAL_DB.OPS.A_REDUCE AS
