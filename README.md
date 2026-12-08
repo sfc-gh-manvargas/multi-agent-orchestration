@@ -6,7 +6,7 @@ Two self-contained explainer pages, rendered with GitHub Pages:
 
 | Page | What it covers |
 | --- | --- |
-| [Multi-agents story](https://sfc-gh-manvargas.github.io/multi-agent-orchestration/output/multi-agents-story.html) | Multi-agent, spawn and parallel patterns, with live scenes and code for CoCo, Cortex Agents and AI Functions |
+| [Multi-agents story](https://sfc-gh-manvargas.github.io/multi-agent-orchestration/output/multi-agents-story.html) | One-page explainer: orchestrator, sub-agents, sequential vs parallel, on CoCo, Cortex Agents and AI Functions |
 | [Harness surfaces story](https://sfc-gh-manvargas.github.io/multi-agent-orchestration/output/harness-surfaces-story.html) | Capability matrix for the five surfaces an agent can run on |
 
 ## Rebuild
