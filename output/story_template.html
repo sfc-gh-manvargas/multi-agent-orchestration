@@ -146,7 +146,7 @@
 
     <div class="callout">
       <p><b>AI over rows? Call SQL.</b> When the job is to apply the same AI step (classify, extract, filter, summarize, score) to many rows or documents, call AI Functions from SQL. Add a task graph or dynamic table if it needs a schedule. Don't run an agent loop per row: it is slower and costs more.</p>
-      <p><b>Do AI Functions reason?</b> Not in the agentic sense. Each call is one prompt in and one answer out, with no plan, tool use or reflect loop. The <code>AI_COMPLETE</code> SQL options are <code>temperature</code>, <code>top_p</code>, <code>max_tokens</code>, <code>guardrails</code> and <code>response_format</code>, and the SQL docs list no reasoning or tool-calling options. Reasoning effort and tool calling are in the Cortex REST API (OpenAI and Claude models). <code>snowflake-decision</code> is not a reasoning model either: it returns typed answers with probabilities, for routing or review. For agentic work over many documents, use a Cortex Agent with <code>analytical_search</code> (Public Preview), which plans and runs the AI Functions pipeline for you.</p>
+      <p><b>Do AI Functions reason?</b> Mostly no. Each call is one prompt in and one answer out, with no plan or tool loop. For agentic work, call a Cortex Agent from SQL (<code>SNOWFLAKE.CORTEX.AGENT_RUN</code>).</p>
     </div>
 
     <h3 class="sub-h">How the orchestrator reaches its sub-agents</h3>
