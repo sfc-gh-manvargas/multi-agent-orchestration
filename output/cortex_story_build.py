@@ -21,10 +21,11 @@ def main():
                          "Code snippets are abbreviated and illustrative, not executed. Pages are CSS-only radio tabs.",
         "sections": [
             {"id": "fan-out-and-fan-in", "title": "Page 1 · The one picture"},
-            {"id": "orchestration-choices", "title": "Page 1 · Two choices"},
+            {"id": "orchestration-choices", "title": "Page 1 · Some design criteria"},
             {"id": "architecture-choice", "title": "Page 1 · Choose the pattern"},
             {"id": "where-it-runs", "title": "Page 1 · Where multi-agents run"},
             {"id": "orchestration-glossary", "title": "Page 1 · Words you will hear"},
+            {"id": "page2-persona", "title": "Page 2 · Persona: Data Analyst"},
             {"id": "platform-comparison", "title": "Page 2 · How the orchestrator reaches its sub-agents"},
             {"id": "spawn-parallel", "title": "Page 2 · Spawning, sub-agents and parallel runs", "dataSources": [
                 {"type": "url", "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-run"},
@@ -39,7 +40,7 @@ def main():
             ]},
             {"id": "scheduled-orchestration", "title": "Page 2 · Run it with nobody at the keyboard"},
             {"id": "references", "title": "Page 2 · Snowflake references"},
-            {"id": "coco-spawn", "title": "Page 3 · Spawn sub-agents with the Task tool"},
+            {"id": "coco-spawn", "title": "Page 3 · Spawn sub-agents with CoCo built-in tools"},
             {"id": "coco-parallel", "title": "Page 3 · Running them in parallel"},
             {"id": "coco-vs-cortex-agents", "title": "Page 3 · CoCo or Cortex Agents?"},
             {"id": "coco-scheduling", "title": "Page 3 · Run it with nobody at the keyboard", "dataSources": [

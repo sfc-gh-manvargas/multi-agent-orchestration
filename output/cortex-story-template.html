@@ -139,7 +139,7 @@
   <header>
     <svg class="mark" viewBox="0 0 361.14 361.14">%%MARK%%</svg>
     <h1>Multi-agents <b>in Snowflake</b></h1>
-    <p class="lead">Route a question to a specialist, or coordinate several agents to investigate and combine their findings. Three short pages: the idea, Cortex Agents with CoWork, and CoCo.</p>
+    <p class="lead">Route a question to a specialist, or coordinate several agents to investigate and combine their findings. </p>
   </header>
 
   <input class="pg-radio" type="radio" name="page" id="pg1" checked aria-label="Page 1: Intro to multi-agents">
@@ -155,6 +155,18 @@
 
   <!-- ============ PAGE 1 · INTRO ============ -->
   <div class="page" id="page1">
+
+    <section id="where-it-runs">
+      <h2>Where multi-agents run</h2>
+      <div class="two">
+        <div class="card"><h3>Cortex Agents + CoWork</h3>
+          <p><b>Persona:</b> Data Analyst</p>
+          <p>Governed by semantic views and RBAC, for many callers. Sub-agents are saved agent objects. Page 2.</p></div>
+        <div class="card"><h3>CoCo</h3>
+          <p><b>Persona:</b> Builder</p>
+          <p>Work that touches files, bash, git or local MCPs. The lead agent starts sub-agents at runtime. Page 3.</p></div>
+      </div>
+    </section>
 
     <section id="fan-out-and-fan-in">
       <h2>The one picture</h2>
@@ -172,17 +184,6 @@
       </svg>
     </section>
 
-    <section id="orchestration-choices">
-      <h2>Two choices</h2>
-      <div class="two">
-        <div class="card" id="routing-decision"><h3>1 · Who decides which agent runs?</h3>
-          <p><b>The orchestrator</b> (a lead, master or supervisor agent) plans at runtime. A router is the same idea, picking one sub-agent instead of several.</p>
-          <p><b>A fixed workflow</b> decides ahead of time. It has no reasoning and no agent loop.</p></div>
-        <div class="card" id="execution-order"><h3>2 · Sequential or parallel?</h3>
-          <p><b>Sequential</b> when a step needs the previous result.</p>
-          <p><b>Parallel</b> when the work is independent: fan out, wait for all, fan in.</p></div>
-      </div>
-    </section>
 
     <section id="architecture-choice">
       <h2>Choose the pattern</h2>
@@ -195,16 +196,6 @@
         <p><b>Use agent toolsets</b> when you only need to reuse tools, not have agents converse.</p>
       </div>
       <p class="rule">Use one agent when the data belongs together, a router when you need to choose a specialist, and multiple agents when independent investigation or review adds value.</p>
-    </section>
-
-    <section id="where-it-runs">
-      <h2>Where multi-agents run</h2>
-      <div class="two">
-        <div class="card"><h3>Cortex Agents + CoWork</h3>
-          <p>Governed by semantic views and RBAC, for many callers. Sub-agents are saved agent objects. Page 2.</p></div>
-        <div class="card"><h3>CoCo</h3>
-          <p>Work that touches files, bash, git or local MCPs. The lead agent starts sub-agents at runtime. Page 3.</p></div>
-      </div>
     </section>
 
     <section id="orchestration-glossary">
@@ -223,6 +214,13 @@
 
   <!-- ============ PAGE 2 · CORTEX AGENTS + COWORK ============ -->
   <div class="page" id="page2">
+
+    <section id="page2-persona">
+      <div class="answer">
+        <p><b>Persona:</b> Data Analyst</p>
+        <p>Governed by semantic views and RBAC, for many callers. Sub-agents are saved agent objects.</p>
+      </div>
+    </section>
 
     <section id="platform-comparison">
       <h2>How the orchestrator reaches its sub-agents</h2>
@@ -337,6 +335,7 @@ GRANT USAGE ON AGENT CODING_AGENT
           <p>Reconnect to stream the run, poll it, or cancel it.</p></div>
       </div>
 
+      <h3 class="sub-h">Background Cortex Agent or MCP runs via API</h3>
       <h3 class="sub-h">Several background runs, one caller</h3>
       <svg class="fan" viewBox="0 0 760 250" role="img" aria-label="A caller starts three background agent runs, each on its own thread, then collects their results">
         <g class="k-hub"><rect x="10" y="95" width="150" height="60" rx="12"/><text x="85" y="122">Caller</text><text class="sb" x="85" y="140" style="fill:#fff">app · SQL · MCP client</text></g>
@@ -362,26 +361,15 @@ POST /api/v2/cortex/agent/runs/{run_id}/cancel
 --   background:true, then ASYNC_AGENT_RUN_STATUS
 --   and AGENT_RUN_RESULT</pre></div>
       </div>
-
-      <h3 class="sub-h">Limits from the docs</h3>
-      <div class="tbl-wrap"><table>
-        <tr><th>Building block</th><th>Limit</th></tr>
-        <tr><td class="tag-d">Agent as a tool</td><td>Each sub-agent run is its own request and is billed on its own</td></tr>
-        <tr><td class="tag-r">Route</td><td>The profile only routes to the sub-agents in its list, and only for roles with <code>USAGE</code> on them</td></tr>
-        <tr><td class="tag-b">Borrow</td><td>5 levels deep, 25 agents, no cycles</td></tr>
-        <tr><td class="tag-f">Background</td><td>Thread required, 6-hour timeout. Account limit of 1,000 requests a minute, and each <code>agent:run</code> counts once</td></tr>
-        <tr><td>MCP</td><td>Calls that loop back into an agent stop at a depth of 10</td></tr>
-      </table></div>
     </section>
 
     <section id="runtime">
       <h2>What happens at runtime?</h2>
       <div class="callout">
-        <p><b>Route:</b> the profile or router reads specialist descriptions and selects the best match.</p>
-        <p><b>Authorize:</b> Snowflake roles and object privileges determine which agents and tools the caller can use.</p>
-        <p><b>Act:</b> the selected agent plans, calls Cortex Analyst, Cortex Search, custom tools, MCP connectors, or code execution, then responds.</p>
-        <p><b>Continue:</b> threads preserve conversation context across turns.</p>
-        <p><b>Evaluate:</b> inspect routing (tool selection and execution accuracy on <code>agent_router</code>), answer correctness, and logical consistency before widening access.</p>
+        <p><b>Route:</b> a profile's <code>agent_router</code> picks one of its listed sub-agents, using their names and descriptions.</p>
+        <p><b>Authorize:</b> the caller's role needs <code>USAGE</code> on each agent it reaches, and privileges on the objects those agents use. Inaccessible tools can be skipped with a warning.</p>
+        <p><b>Act:</b> the agent plans its steps and calls its tools (Cortex Analyst, Cortex Search, custom tools, MCP connectors, and so on), then responds.</p>
+        <p><b>Continue:</b> a thread keeps conversation context across turns.</p>
       </div>
       <h3 class="sub-h">Design rules</h3>
       <ul>
@@ -433,9 +421,10 @@ POST /api/v2/cortex/agent/runs/{run_id}/cancel
   <div class="page" id="page3">
 
     <section id="coco-spawn">
-      <h2>Spawn sub-agents with the Task tool</h2>
+      <h2>Spawn sub-agents with CoCo built-in tools</h2>
       <div class="answer">
-        <p><b>Use CoCo when</b> the work touches files, bash, git or local MCPs. The lead agent starts each sub-agent at runtime, which is the one place in this story where "spawn" is literal.</p>
+        <p><b>Persona:</b> Builder</p>
+        <p>Work that touches files, bash, git or local MCPs. The lead agent starts sub-agents at runtime.</p>
       </div>
       %%SCENE_coco%%
       <p class="cap">The lead agent starts each sub-agent at runtime. Each one gets a single patient, writes a JSON file and returns a short summary. The lead then reads the files and writes the brief.</p>
