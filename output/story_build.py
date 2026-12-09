@@ -141,7 +141,7 @@ def main():
     meta = {
         "schemaVersion": 1,
         "generated": "2026-12-09",
-        "intent": "One-page explainer of multi-agent orchestration in Snowflake, including CoWork routing and Deep Research.",
+        "intent": "One-page explainer of AI orchestration in Snowflake, from fixed SQL workflows to agent routing and multi-agent investigation.",
         "producerNotes": "Hand-written in story_template.html; scene specs live in SCENES (story_build.py). "
                          "Code snippets are abbreviated from examples/ and are illustrative, not executed.",
         "sections": [
