@@ -136,9 +136,6 @@
       <tr><td><b>CoCo</b></td>
         <td>The work touches files, bash, git or local MCPs</td>
         <td>Ask for several sub-agents in one turn, or <code>asyncio.gather</code> in the Agent SDK (Preview)</td></tr>
-      <tr><td><b><a href="#cowork-multi-agents">Snowflake CoWork</a></b></td>
-        <td>Business users need domain routing or a citable investigation without building an app</td>
-        <td>Deep Research runs parallel investigations; profile routing selects one specialist per routing call</td></tr>
       <tr><td><b>Cortex Agents</b></td>
         <td>Answers must be governed by semantic views and RBAC, for many callers</td>
         <td>Concurrency inside one agent is not documented. For a documented guarantee, run agents as sibling tasks</td></tr>
@@ -319,6 +316,7 @@ CREATE TASK A_REDUCE
     </dl>
     <p class="docs" style="margin-top:14px">Snowflake docs: <a href="https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/multi-agent-orchestration">Cookbook: multi-agent orchestration</a> · <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents">Cortex Agents</a> · <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-router">Agent router</a> · <a href="https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-automations">CoCo automations</a> · <a href="https://docs.snowflake.com/en/user-guide/tasks-graphs">Task graphs</a> · <a href="https://docs.snowflake.com/en/sql-reference/functions/data_agent_run-snowflake-cortex">DATA_AGENT_RUN</a> · <a href="https://docs.snowflake.com/en/user-guide/dynamic-tables-about">Dynamic tables</a> · <a href="https://docs.snowflake.com/en/sql-reference/functions/ai_agg">AI_AGG</a></p>
     <h3 class="sub-h" id="cowork-multi-agents">CoWork and multi-agents</h3>
+    <p>Cortex Agents patterns apply in CoWork too: CoWork is a user-facing interface for Cortex Agents, including agents configured to route questions to specialists.</p>
     <div class="callout" id="cowork-routing-vs-research">
       <p><b>Profile routing (Open Preview):</b> One entry point for domain specialists. The <code>agent_router</code> sends a question to one eligible specialist per routing call. It chooses who answers; it does not run a parallel investigation.</p>
       <p><b>Deep Research (GA):</b> CoWork splits one open-ended question into parallel investigations across structured and unstructured data, then synthesizes a report with citations. For example, to explain a drop in engagement, it can compare usage and deployment data with incident reports. In CoWork, choose <b>+</b>, then <b>Deep Research</b>.</p>
