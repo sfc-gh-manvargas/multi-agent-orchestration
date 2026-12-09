@@ -89,7 +89,7 @@ def scene_svg(name, spec):
     T = spec["T"]
     nodes = {n["id"]: n for n in spec["nodes"]}
     mid = f"arr-{name}"
-    out = [f'<svg class="scene" viewBox="0 0 {W} {spec["h"]}" role="img" aria-label="{html.escape(name)} sub-agent flow">',
+    out = [f'<svg id="{name}-orchestration-flow" class="scene" viewBox="0 0 {W} {spec["h"]}" role="img" aria-label="{html.escape(name)} sub-agent flow">',
            f'<defs><marker id="{mid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">'
            f'<path d="M0 0 L10 5 L0 10 z"/></marker></defs>']
     paths = {}
@@ -139,13 +139,24 @@ def font_face(family, weight, file):
 
 def main():
     meta = {
-        "generated": "2026-12-06",
-        "intent": "One-page explainer of multi-agent orchestration in Snowflake: orchestrator, sub-agents, "
-                  "sequential vs parallel, with a small animation and code sample per sub-agent mechanism",
-        "dataSources": [],
-        "sections": [{"id": "page", "title": "Multi-agent orchestration in Snowflake", "dataSources": [],
-                      "producerNotes": "Hand-written in story_template.html; scene specs live in SCENES (story_build.py). "
-                                       "Code snippets are abbreviated from examples/, which are illustrative and not executed."}],
+        "schemaVersion": 1,
+        "generated": "2026-12-09",
+        "intent": "One-page explainer of multi-agent orchestration in Snowflake, including CoWork routing and Deep Research.",
+        "producerNotes": "Hand-written in story_template.html; scene specs live in SCENES (story_build.py). "
+                         "Code snippets are abbreviated from examples/ and are illustrative, not executed.",
+        "sections": [
+            {"id": "fan-out-and-fan-in", "title": "The one picture"},
+            {"id": "orchestration-choices", "title": "Two choices"},
+            {"id": "cowork-multi-agents", "title": "CoWork and multi-agents", "dataSources": [
+                {"type": "url", "url": "https://www.snowflake.com/en/blog/engineering/arcticswarm-hybrid-deep-research/"},
+                {"type": "url", "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-cowork#deep-research"},
+                {"type": "url", "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-07-07-snowflake-cowork-deep-research-ga"},
+                {"type": "url", "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-router"},
+            ]},
+            {"id": "platform-comparison", "title": "Pick a platform"},
+            {"id": "scheduled-orchestration", "title": "Run it with nobody at the keyboard"},
+            {"id": "orchestration-glossary", "title": "Words you will hear"},
+        ],
     }
     page = (HERE / "story_template.html").read_text()
     for name, spec in SCENES.items():

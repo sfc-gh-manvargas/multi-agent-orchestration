@@ -94,16 +94,16 @@
 </style>
 </head>
 <body>
-<main>
+<main id="page">
   <header>
     <svg class="mark" viewBox="0 0 361.14 361.14">%%MARK%%</svg>
     <h1>Multi-agent orchestration <b>in Snowflake</b></h1>
-    <p class="lead">A multi-agent system is one orchestrator that hands work to several specialist agents and merges what comes back. Two questions shape the design: <b>who decides</b> which agent runs, and whether they run <b>in sequence or in parallel</b>.</p>
+    <p class="lead">A multi-agent system uses more than one agent. A router can pick one specialist for a question; an orchestrator can also delegate to several specialists and combine their findings. Two questions shape the design: <b>who decides</b> which agents run, and whether they run <b>in sequence or in parallel</b>.</p>
   </header>
 
-  <section>
+  <section id="fan-out-and-fan-in">
     <h2>The one picture</h2>
-    <svg class="flow" viewBox="0 0 720 230" role="img" aria-label="An orchestrator fans out to three sub-agents, then a merge step combines their results">
+    <svg id="orchestration-flow" class="flow" viewBox="0 0 720 230" role="img" aria-label="An orchestrator fans out to three sub-agents, then a merge step combines their results">
       <rect class="hub" x="20" y="85" width="150" height="60" rx="12"/>
       <text class="hub" x="95" y="112">Orchestrator</text><text class="hub sub" x="95" y="132" style="fill:#fff">decides + delegates</text>
       <rect x="305" y="10" width="140" height="50" rx="10"/><text x="375" y="40">Sub-agent A</text>
@@ -117,25 +117,28 @@
     </svg>
   </section>
 
-  <section>
+  <section id="orchestration-choices">
     <h2>Two choices</h2>
     <div class="two">
-      <div class="card"><h3>1 · Who decides which agent runs?</h3>
+      <div class="card" id="routing-decision"><h3>1 · Who decides which agent runs?</h3>
         <p><b>The orchestrator</b> (a lead, master or supervisor agent) plans at runtime. A router is the same idea, picking one sub-agent instead of several.</p>
         <p><b>A fixed graph</b> (SQL tasks) decides ahead of time. It has no reasoning and no agent loop.</p></div>
-      <div class="card"><h3>2 · Sequential or parallel?</h3>
+      <div class="card" id="execution-order"><h3>2 · Sequential or parallel?</h3>
         <p><b>Sequential</b> when a step needs the previous result.</p>
         <p><b>Parallel</b> when the work is independent: fan out, wait for all, fan in.</p></div>
     </div>
   </section>
 
-  <section>
+  <section id="platform-comparison">
     <h2>Pick a platform</h2>
-    <div class="table-wrap"><table>
+    <div class="table-wrap"><table id="orchestration-platforms">
       <tr><th></th><th>Use when</th><th>Parallel</th></tr>
       <tr><td><b>CoCo</b></td>
         <td>The work touches files, bash, git or local MCPs</td>
         <td>Ask for several sub-agents in one turn, or <code>asyncio.gather</code> in the Agent SDK (Preview)</td></tr>
+      <tr><td><b><a href="#cowork-multi-agents">Snowflake CoWork</a></b></td>
+        <td>Business users need domain routing or a citable investigation without building an app</td>
+        <td>Deep Research runs parallel investigations; profile routing selects one specialist per routing call</td></tr>
       <tr><td><b>Cortex Agents</b></td>
         <td>Answers must be governed by semantic views and RBAC, for many callers</td>
         <td>Concurrency inside one agent is not documented. For a documented guarantee, run agents as sibling tasks</td></tr>
@@ -146,7 +149,7 @@
 
     <div class="callout">
       <p><b>AI over rows? Call SQL.</b> When the job is to apply the same AI step (classify, extract, filter, summarize, score) to many rows or documents, call AI Functions from SQL. Add a task graph or dynamic table if it needs a schedule. Don't run an agent loop per row: it is slower and costs more.</p>
-      <p><b>Do AI Functions run agentic loops?</b> Mostly no: each call is one prompt in and one answer out. The exception is <code>AI_PARSE_DOCUMENT</code> in agentic mode (Preview; <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/parse-document#label-parse-document-agentic-mode">see docs</a>). For agentic work in general, call a Cortex Agent from SQL (<code>SNOWFLAKE.CORTEX.AGENT_RUN</code>).</p>
+      <p><b>Do AI Functions run agentic loops?</b> Mostly no: each call is one prompt in and one answer out. The exception is <code>AI_PARSE_DOCUMENT</code> in agentic mode (Preview; <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/parse-document#label-parse-document-agentic-mode">see docs</a>). For agentic work in general, call a Cortex Agent from SQL (<code>SNOWFLAKE.CORTEX.DATA_AGENT_RUN</code>).</p>
     </div>
 
     <h3 class="sub-h">How the orchestrator reaches its sub-agents</h3>
@@ -188,7 +191,7 @@ You receive exactly ONE patient_id.
 
         <div class="panel" id="p2">
           %%SCENE_master%%
-          <p class="cap">No built-in tool type calls an agent, so each custom tool is backed by a stored procedure that runs one sub-agent with <code>DATA_AGENT_RUN</code>. The routing rules live in the master's instructions.</p>
+          <p class="cap">In this custom pattern, each tool is backed by a stored procedure that runs one sub-agent with <code>DATA_AGENT_RUN</code>. The master's instructions decide whether to call one or more specialists.</p>
           <div class="code">
             <div><h3>ASK_SUMMARY_AGENT · one per sub-agent</h3><pre>CREATE PROCEDURE ASK_SUMMARY_AGENT(QUESTION STRING)
 RETURNS VARIANT LANGUAGE SQL
@@ -227,7 +230,7 @@ tool_resources:
 
         <div class="panel" id="p3">
           %%SCENE_router%%
-          <p class="cap">A profile is an agent whose only tool is <code>agent_router</code>. It lists the sub-agents, and each runs as a real agent with its own instructions, model, tools and budget. No procedures or custom tools are needed. Grants, not prompts, decide which sub-agent a user reaches.</p>
+          <p class="cap">In this example, the profile uses <code>agent_router</code> to choose among its listed sub-agents. The chosen sub-agent runs with its own instructions, model, tools and budget. No procedures or custom tools are needed. Grants, not prompts, decide which sub-agent a user reaches.</p>
           <div class="code">
             <div><h3>CLINICAL_PROFILE · spec</h3><pre>orchestration:
   tool_not_accessible: accept
@@ -295,17 +298,17 @@ CREATE TASK A_REDUCE
     </div>
   </section>
 
-  <section>
+  <section id="scheduled-orchestration">
     <h2>Run it with nobody at the keyboard</h2>
     <ul>
       <li><b>CoCo:</b> <code>cortex exec --file prompt.md</code> from cron or CI, or <code>cortex automation create</code>, which is stored as an AGENT TASK, runs in the sandbox as your default role, cannot reach local MCPs and fires at most hourly.</li>
       <li><b>Cortex Agents:</b> call <code>SNOWFLAKE.CORTEX.DATA_AGENT_RUN</code> from a <code>TASK</code>, or schedule it in CoWork automations.</li>
       <li><b>SQL:</b> task graphs for scheduled or stream-triggered runs, dynamic tables (<code>TARGET_LAG</code>) for always-fresh columns.</li>
     </ul>
-    <p class="rule">AI over rows, or a fixed flow at high volume: SQL. Reasoning decides the flow: an agent. Needs files, bash or git: CoCo. Needs governed data answers: Cortex Agents.</p>
+    <p class="rule">Use SQL when you know the steps and need AI SQL over rows, a router when you need to choose a specialist, and multiple agents when independent investigation or review adds value.</p>
   </section>
 
-  <section>
+  <section id="orchestration-glossary">
     <h2>Words you will hear</h2>
     <dl>
       <dt>Multi-agent</dt><dd>A system with more than one agent. This is the umbrella term, not one of the patterns.</dd>
@@ -315,6 +318,13 @@ CREATE TASK A_REDUCE
       <dt>Parallel, fan-out, fan-in</dt><dd>Sub-agents run at the same time and one step merges the results. It describes timing, not a separate pattern.</dd>
     </dl>
     <p class="docs" style="margin-top:14px">Snowflake docs: <a href="https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/multi-agent-orchestration">Cookbook: multi-agent orchestration</a> · <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents">Cortex Agents</a> · <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-router">Agent router</a> · <a href="https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-automations">CoCo automations</a> · <a href="https://docs.snowflake.com/en/user-guide/tasks-graphs">Task graphs</a> · <a href="https://docs.snowflake.com/en/sql-reference/functions/data_agent_run-snowflake-cortex">DATA_AGENT_RUN</a> · <a href="https://docs.snowflake.com/en/user-guide/dynamic-tables-about">Dynamic tables</a> · <a href="https://docs.snowflake.com/en/sql-reference/functions/ai_agg">AI_AGG</a></p>
+    <h3 class="sub-h" id="cowork-multi-agents">CoWork and multi-agents</h3>
+    <div class="callout" id="cowork-routing-vs-research">
+      <p><b>Profile routing (Open Preview):</b> One entry point for domain specialists. The <code>agent_router</code> sends a question to one eligible specialist per routing call. It chooses who answers; it does not run a parallel investigation.</p>
+      <p><b>Deep Research (GA):</b> CoWork splits one open-ended question into parallel investigations across structured and unstructured data, then synthesizes a report with citations. For example, to explain a drop in engagement, it can compare usage and deployment data with incident reports. In CoWork, choose <b>+</b>, then <b>Deep Research</b>.</p>
+      <p><b>Where ArcticSwarm fits:</b> Snowflake AI Research describes a design that adds a verification step to fan-out and fan-in. Specialists explore independently before seeing one another's findings, then cross-check the evidence on a shared bulletin board. The orchestrator checks that the evidence meets its requirements before final synthesis. Snowflake says ArcticSwarm concepts are incorporated into CoWork Deep Research; the research architecture is not a configuration guide for <code>agent_router</code>.</p>
+    </div>
+    <p class="docs"><a href="https://www.snowflake.com/en/blog/engineering/arcticswarm-hybrid-deep-research/">ArcticSwarm engineering article</a> &middot; <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-cowork#deep-research">CoWork Deep Research</a> &middot; <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-router">Agent router</a></p>
   </section>
 
   <footer>Preview status reflects 2026-11-13; re-verify against the current Snowflake docs before relying on it.</footer>
