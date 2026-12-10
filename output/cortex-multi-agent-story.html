@@ -31,7 +31,7 @@
     },
     {
       "id": "page2-persona",
-      "title": "Page 2 \u00b7 Persona: Data Analyst"
+      "title": "Page 2 \u00b7 Use Multi-Agent Patterns with Snowflake Cortex Agents"
     },
     {
       "id": "platform-comparison",
@@ -65,10 +65,6 @@
       "dataSources": [
         {
           "type": "url",
-          "url": "https://www.snowflake.com/en/blog/engineering/arcticswarm-hybrid-deep-research/"
-        },
-        {
-          "type": "url",
           "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-cowork#deep-research"
         },
         {
@@ -87,7 +83,7 @@
     },
     {
       "id": "coco-spawn",
-      "title": "Page 3 \u00b7 Sub-agents with the CoCo CLI Harness Task tool"
+      "title": "Page 3 \u00b7 Spawn sub-agents with CoCo built-in tools"
     },
     {
       "id": "coco-parallel",
@@ -145,6 +141,7 @@
   img, svg { max-width: 100%; height: auto; }
 
   .pg-radio, .tabs > input { position: absolute; opacity: 0; pointer-events: none; }
+  .print-label { display: none; }
   .pagenav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 4px; }
   .pagenav label { cursor: pointer; padding: 9px 18px; border-radius: 999px; font-weight: 700; font-size: 15px; background: var(--pill); color: var(--accent); }
   #pg1:checked ~ .pagenav label[for=pg1], #pg2:checked ~ .pagenav label[for=pg2], #pg3:checked ~ .pagenav label[for=pg3] { background: var(--sf-blue); color: #fff; }
@@ -234,6 +231,30 @@
   .tag-d, .tag-r, .tag-b, .tag-f { font-weight: 700; }
   .tag-d { color: var(--c-delegate); } .tag-r { color: var(--c-route); } .tag-b { color: var(--c-borrow); } .tag-f { color: var(--c-fanout); }
   footer { padding: 24px 0 40px; margin-top: 24px; border-top: 1px solid var(--line); }
+
+  @media print {
+    @page { size: A4; margin: 14mm; }
+    :root { color-scheme: light; }
+    html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-size: 13.5px; line-height: 1.45; }
+    main { max-width: none; padding: 0; }
+    .pagenav, .pg-radio, .tabs > input, .tablist { display: none !important; }
+    .page, .panel { display: block !important; }
+    .page { break-before: page; }
+    #page1 { break-before: auto; }
+    .page::before { display: block; font: 900 22px var(--display); text-transform: uppercase; color: var(--accent); border-bottom: 3px solid var(--sf-blue); padding-bottom: 6px; margin: 0 0 6px; }
+    #page1::before { content: "1 \00b7  Intro to multi-agents"; }
+    #page2::before { content: "2 \00b7  Cortex Agents + CoWork"; }
+    #page3::before { content: "3 \00b7  Multi-agents in CoCo"; }
+    .print-label { display: block !important; font-size: 15px; margin: 14px 0 6px; color: var(--accent); break-after: avoid; }
+    .card, .pat, .answer, .code > div, .scene, .fan, .flow, table, tr { break-inside: avoid; }
+    .callout p, .notes li { break-inside: avoid; }
+    pre { font-size: 11px; }
+    h2, h3 { break-after: avoid; }
+    section { padding-top: 16px; margin-top: 16px; }
+    .scene .dot { display: none; }
+    footer { margin-top: 16px; padding: 12px 0 0; }
+  }
 </style>
 </head>
 <body>
@@ -286,6 +307,7 @@
       </svg>
     </section>
 
+
     <section id="architecture-choice">
       <h2>Choose the pattern</h2>
       <div class="callout">
@@ -317,6 +339,7 @@
   <div class="page" id="page2">
 
     <section id="page2-persona">
+      <h2>Use Multi-Agent Patterns with Snowflake Cortex Agents</h2>
       <div class="answer">
         <p><b>Persona:</b> Data Analyst</p>
         <p>Governed by semantic views and RBAC, for many callers. Sub-agents are saved agent objects.</p>
@@ -334,6 +357,7 @@
         <div class="panels">
 
           <div class="panel" id="p1">
+            <h3 class="print-label">Cortex Agents · master + custom tools</h3>
             <svg id="master-orchestration-flow" class="scene" viewBox="0 0 760 260" role="img" aria-label="master sub-agent flow"><defs><marker id="arr-master" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z"/></marker></defs><path class="edge" d="M110 130.0 C129.0 130.0 129.0 130.0 148 130.0" marker-end="url(#arr-master)"/><path class="edge" d="M350 130.0 C374.0 130.0 374.0 60.0 398 60.0" marker-end="url(#arr-master)"/><path class="edge" d="M350 130.0 C374.0 130.0 374.0 200.0 398 200.0" marker-end="url(#arr-master)"/><path class="edge" d="M570 60.0 C594.0 60.0 594.0 60.0 618 60.0" marker-end="url(#arr-master)"/><path class="edge" d="M570 200.0 C594.0 200.0 594.0 200.0 618 200.0" marker-end="url(#arr-master)"/><rect class="" x="10" y="100" width="100" height="60" rx="10"></rect><text class="nm" x="60.0" y="127.0">Caller</text><text class="sb" x="60.0" y="144.0">user or app</text><rect class="" x="150" y="100" width="200" height="60" rx="10"><animate attributeName="stroke-width" values="2;2;5;5;2;2" keyTimes="0.0000;0.7444;0.7445;0.8333;0.8334;1.0000" dur="9s" repeatCount="indefinite"/></rect><text class="nm" x="250.0" y="127.0">CLINICAL_MASTER_AGENT</text><text class="sb" x="250.0" y="144.0">routing in its instructions</text><rect class="" x="400" y="30" width="170" height="60" rx="10"></rect><text class="nm" x="485.0" y="57.0">ASK_SUMMARY_AGENT</text><text class="sb" x="485.0" y="74.0">custom tool · procedure</text><rect class="" x="400" y="170" width="170" height="60" rx="10"></rect><text class="nm" x="485.0" y="197.0">ASK_CODING_AGENT</text><text class="sb" x="485.0" y="214.0">custom tool · procedure</text><rect class="" x="620" y="30" width="130" height="60" rx="10"><animate attributeName="stroke-width" values="2;2;5;5;2;2" keyTimes="0.0000;0.3889;0.3890;0.4778;0.4779;1.0000" dur="9s" repeatCount="indefinite"/></rect><text class="nm" x="685.0" y="57.0">SUMMARY_AGENT</text><text class="sb" x="685.0" y="74.0">own prompt + grants</text><rect class="" x="620" y="170" width="130" height="60" rx="10"><animate attributeName="stroke-width" values="2;2;5;5;2;2" keyTimes="0.0000;0.4333;0.4334;0.5222;0.5223;1.0000" dur="9s" repeatCount="indefinite"/></rect><text class="nm" x="685.0" y="197.0">CODING_AGENT</text><text class="sb" x="685.0" y="214.0">own prompt + grants</text><circle class="dot" r="6" opacity="0"><animateMotion path="M110 130.0 C129.0 130.0 129.0 130.0 148 130.0" dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.0667;0.1556;1.0000"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.0667;0.0668;0.1556;0.1557;1.0000" dur="9s" repeatCount="indefinite"/></circle><circle class="dot" r="6" opacity="0"><animateMotion path="M350 130.0 C374.0 130.0 374.0 60.0 398 60.0" dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.2000;0.2889;1.0000"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.2000;0.2001;0.2889;0.2890;1.0000" dur="9s" repeatCount="indefinite"/></circle><circle class="dot" r="6" opacity="0"><animateMotion path="M350 130.0 C374.0 130.0 374.0 200.0 398 200.0" dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.2444;0.3333;1.0000"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.2444;0.2445;0.3333;0.3334;1.0000" dur="9s" repeatCount="indefinite"/></circle><circle class="dot" r="6" opacity="0"><animateMotion path="M570 60.0 C594.0 60.0 594.0 60.0 618 60.0" dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.3111;0.3889;1.0000"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.3111;0.3112;0.3889;0.3890;1.0000" dur="9s" repeatCount="indefinite"/></circle><circle class="dot" r="6" opacity="0"><animateMotion path="M570 200.0 C594.0 200.0 594.0 200.0 618 200.0" dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.3556;0.4333;1.0000"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.3556;0.3557;0.4333;0.4334;1.0000" dur="9s" repeatCount="indefinite"/></circle><circle class="dot" r="6" opacity="0"><animateMotion path="M570 60.0 C594.0 60.0 594.0 60.0 618 60.0" dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="1;1;0;0" keyTimes="0.0000;0.5111;0.5889;1.0000"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.5111;0.5112;0.5889;0.5890;1.0000" dur="9s" repeatCount="indefinite"/></circle><circle class="dot" r="6" opacity="0"><animateMotion path="M570 200.0 C594.0 200.0 594.0 200.0 618 200.0" dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="1;1;0;0" keyTimes="0.0000;0.5556;0.6333;1.0000"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.5556;0.5557;0.6333;0.6334;1.0000" dur="9s" repeatCount="indefinite"/></circle><circle class="dot" r="6" opacity="0"><animateMotion path="M350 130.0 C374.0 130.0 374.0 60.0 398 60.0" dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="1;1;0;0" keyTimes="0.0000;0.6111;0.7000;1.0000"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.6111;0.6112;0.7000;0.7001;1.0000" dur="9s" repeatCount="indefinite"/></circle><circle class="dot" r="6" opacity="0"><animateMotion path="M350 130.0 C374.0 130.0 374.0 200.0 398 200.0" dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="1;1;0;0" keyTimes="0.0000;0.6444;0.7333;1.0000"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.6444;0.6445;0.7333;0.7334;1.0000" dur="9s" repeatCount="indefinite"/></circle><circle class="dot" r="6" opacity="0"><animateMotion path="M110 130.0 C129.0 130.0 129.0 130.0 148 130.0" dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="1;1;0;0" keyTimes="0.0000;0.7778;0.8667;1.0000"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.7778;0.7779;0.8667;0.8668;1.0000" dur="9s" repeatCount="indefinite"/></circle></svg>
             <p class="cap">In this custom pattern, each tool is backed by a stored procedure that runs one sub-agent with <code>DATA_AGENT_RUN</code>. The master's instructions decide whether to call one or more specialists.</p>
             <div class="code">
@@ -373,6 +397,7 @@ tool_resources:
           </div>
 
           <div class="panel" id="p2">
+            <h3 class="print-label">Cortex Agents · agent_router (Public Preview)</h3>
             <svg id="router-orchestration-flow" class="scene" viewBox="0 0 760 260" role="img" aria-label="router sub-agent flow"><defs><marker id="arr-router" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z"/></marker></defs><path class="edge" d="M120 130.0 C139.0 130.0 139.0 130.0 158 130.0" marker-end="url(#arr-router)"/><path class="edge" d="M380 130.0 C424.0 130.0 424.0 60.0 468 60.0" marker-end="url(#arr-router)"/><path class="edge skip" d="M380 130.0 C424.0 130.0 424.0 200.0 468 200.0" marker-end="url(#arr-router)"/><rect class="" x="10" y="100" width="110" height="60" rx="10"></rect><text class="nm" x="65.0" y="127.0">Caller</text><text class="sb" x="65.0" y="144.0">CoWork · REST</text><rect class="" x="160" y="100" width="220" height="60" rx="10"><animate attributeName="stroke-width" values="2;2;5;5;2;2;5;5;2;2" keyTimes="0.0000;0.1875;0.1876;0.2875;0.2876;0.5625;0.5626;0.6625;0.6626;1.0000" dur="8s" repeatCount="indefinite"/></rect><text class="nm" x="270.0" y="127.0">CLINICAL_PROFILE</text><text class="sb" x="270.0" y="144.0">agent_router tool</text><rect class="" x="470" y="30" width="200" height="60" rx="10"><animate attributeName="stroke-width" values="2;2;5;5;2;2" keyTimes="0.0000;0.3375;0.3376;0.4375;0.4376;1.0000" dur="8s" repeatCount="indefinite"/></rect><text class="nm" x="570.0" y="57.0">SUMMARY_AGENT</text><text class="sb" x="570.0" y="74.0">USAGE granted</text><rect class="skip" x="470" y="170" width="200" height="60" rx="10"></rect><text class="nm" x="570.0" y="197.0">CODING_AGENT</text><text class="sb" x="570.0" y="214.0">no USAGE · skipped (399569)</text><circle class="dot" r="6" opacity="0"><animateMotion path="M120 130.0 C139.0 130.0 139.0 130.0 158 130.0" dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.0750;0.1750;1.0000"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.0750;0.0751;0.1750;0.1751;1.0000" dur="8s" repeatCount="indefinite"/></circle><circle class="dot" r="6" opacity="0"><animateMotion path="M380 130.0 C424.0 130.0 424.0 60.0 468 60.0" dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0.0000;0.2250;0.3375;1.0000"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.2250;0.2251;0.3375;0.3376;1.0000" dur="8s" repeatCount="indefinite"/></circle><circle class="dot" r="6" opacity="0"><animateMotion path="M380 130.0 C424.0 130.0 424.0 60.0 468 60.0" dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="1;1;0;0" keyTimes="0.0000;0.4500;0.5625;1.0000"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.4500;0.4501;0.5625;0.5626;1.0000" dur="8s" repeatCount="indefinite"/></circle><circle class="dot" r="6" opacity="0"><animateMotion path="M120 130.0 C139.0 130.0 139.0 130.0 158 130.0" dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="1;1;0;0" keyTimes="0.0000;0.6250;0.7250;1.0000"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.6250;0.6251;0.7250;0.7251;1.0000" dur="8s" repeatCount="indefinite"/></circle></svg>
             <p class="cap">In this example, the profile uses <code>agent_router</code> to choose among its listed sub-agents. The chosen sub-agent runs with its own instructions, model, tools and budget. No procedures or custom tools are needed. Grants, not prompts, decide which sub-agent a user reaches.</p>
             <div class="code">
@@ -462,7 +487,6 @@ POST /api/v2/cortex/agent/runs/{run_id}/cancel
 --   background:true, then ASYNC_AGENT_RUN_STATUS
 --   and AGENT_RUN_RESULT</pre></div>
       </div>
-
     </section>
 
     <section id="runtime">
@@ -489,9 +513,8 @@ POST /api/v2/cortex/agent/runs/{run_id}/cancel
       <div class="callout" id="cowork-routing-vs-research">
         <p><b>Profile routing (Open Preview):</b> One entry point for domain specialists. The <code>agent_router</code> sends a question to one eligible specialist per routing call. It chooses who answers; it does not run a parallel investigation.</p>
         <p><b>Deep Research (GA):</b> CoWork splits one open-ended question into parallel investigations across structured and unstructured data, then synthesizes a report with citations. For example, to explain a drop in engagement, it can compare usage and deployment data with incident reports. In CoWork, choose <b>+</b>, then <b>Deep Research</b>.</p>
-        <p><b>Where ArcticSwarm fits:</b> Snowflake AI Research describes a design that adds a verification step to fan-out and fan-in. Specialists explore independently before seeing one another's findings, then cross-check the evidence on a shared bulletin board. The orchestrator checks that the evidence meets its requirements before final synthesis. Snowflake says ArcticSwarm concepts are incorporated into CoWork Deep Research; the research architecture is not a configuration guide for <code>agent_router</code>.</p>
       </div>
-      <p class="docs"><a href="https://www.snowflake.com/en/blog/engineering/arcticswarm-hybrid-deep-research/">ArcticSwarm engineering article</a> &middot; <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-cowork#deep-research">CoWork Deep Research</a> &middot; <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-router">Agent router</a></p>
+      <p class="docs"><a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-cowork#deep-research">CoWork Deep Research</a> &middot; <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-router">Agent router</a></p>
     </section>
 
     <section id="scheduled-orchestration">
