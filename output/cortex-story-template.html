@@ -43,6 +43,7 @@
   img, svg { max-width: 100%; height: auto; }
 
   .pg-radio, .tabs > input { position: absolute; opacity: 0; pointer-events: none; }
+  .print-label { display: none; }
   .pagenav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 4px; }
   .pagenav label { cursor: pointer; padding: 9px 18px; border-radius: 999px; font-weight: 700; font-size: 15px; background: var(--pill); color: var(--accent); }
   #pg1:checked ~ .pagenav label[for=pg1], #pg2:checked ~ .pagenav label[for=pg2], #pg3:checked ~ .pagenav label[for=pg3] { background: var(--sf-blue); color: #fff; }
@@ -132,6 +133,30 @@
   .tag-d, .tag-r, .tag-b, .tag-f { font-weight: 700; }
   .tag-d { color: var(--c-delegate); } .tag-r { color: var(--c-route); } .tag-b { color: var(--c-borrow); } .tag-f { color: var(--c-fanout); }
   footer { padding: 24px 0 40px; margin-top: 24px; border-top: 1px solid var(--line); }
+
+  @media print {
+    @page { size: A4; margin: 14mm; }
+    :root { color-scheme: light; }
+    html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-size: 13.5px; line-height: 1.45; }
+    main { max-width: none; padding: 0; }
+    .pagenav, .pg-radio, .tabs > input, .tablist { display: none !important; }
+    .page, .panel { display: block !important; }
+    .page { break-before: page; }
+    #page1 { break-before: auto; }
+    .page::before { display: block; font: 900 22px var(--display); text-transform: uppercase; color: var(--accent); border-bottom: 3px solid var(--sf-blue); padding-bottom: 6px; margin: 0 0 6px; }
+    #page1::before { content: "1 \00b7  Intro to multi-agents"; }
+    #page2::before { content: "2 \00b7  Cortex Agents + CoWork"; }
+    #page3::before { content: "3 \00b7  Multi-agents in CoCo"; }
+    .print-label { display: block !important; font-size: 15px; margin: 14px 0 6px; color: var(--accent); break-after: avoid; }
+    .card, .pat, .answer, .code > div, .scene, .fan, .flow, table, tr { break-inside: avoid; }
+    .callout p, .notes li { break-inside: avoid; }
+    pre { font-size: 11px; }
+    h2, h3 { break-after: avoid; }
+    section { padding-top: 16px; margin-top: 16px; }
+    .scene .dot { display: none; }
+    footer { margin-top: 16px; padding: 12px 0 0; }
+  }
 </style>
 </head>
 <body>
@@ -216,6 +241,7 @@
   <div class="page" id="page2">
 
     <section id="page2-persona">
+      <h2>Use Multi-Agent Patterns with Snowflake Cortex Agents</h2>
       <div class="answer">
         <p><b>Persona:</b> Data Analyst</p>
         <p>Governed by semantic views and RBAC, for many callers. Sub-agents are saved agent objects.</p>
@@ -233,6 +259,7 @@
         <div class="panels">
 
           <div class="panel" id="p1">
+            <h3 class="print-label">Cortex Agents · master + custom tools</h3>
             %%SCENE_master%%
             <p class="cap">In this custom pattern, each tool is backed by a stored procedure that runs one sub-agent with <code>DATA_AGENT_RUN</code>. The master's instructions decide whether to call one or more specialists.</p>
             <div class="code">
@@ -272,6 +299,7 @@ tool_resources:
           </div>
 
           <div class="panel" id="p2">
+            <h3 class="print-label">Cortex Agents · agent_router (Public Preview)</h3>
             %%SCENE_router%%
             <p class="cap">In this example, the profile uses <code>agent_router</code> to choose among its listed sub-agents. The chosen sub-agent runs with its own instructions, model, tools and budget. No procedures or custom tools are needed. Grants, not prompts, decide which sub-agent a user reaches.</p>
             <div class="code">
@@ -387,9 +415,8 @@ POST /api/v2/cortex/agent/runs/{run_id}/cancel
       <div class="callout" id="cowork-routing-vs-research">
         <p><b>Profile routing (Open Preview):</b> One entry point for domain specialists. The <code>agent_router</code> sends a question to one eligible specialist per routing call. It chooses who answers; it does not run a parallel investigation.</p>
         <p><b>Deep Research (GA):</b> CoWork splits one open-ended question into parallel investigations across structured and unstructured data, then synthesizes a report with citations. For example, to explain a drop in engagement, it can compare usage and deployment data with incident reports. In CoWork, choose <b>+</b>, then <b>Deep Research</b>.</p>
-        <p><b>Where ArcticSwarm fits:</b> Snowflake AI Research describes a design that adds a verification step to fan-out and fan-in. Specialists explore independently before seeing one another's findings, then cross-check the evidence on a shared bulletin board. The orchestrator checks that the evidence meets its requirements before final synthesis. Snowflake says ArcticSwarm concepts are incorporated into CoWork Deep Research; the research architecture is not a configuration guide for <code>agent_router</code>.</p>
       </div>
-      <p class="docs"><a href="https://www.snowflake.com/en/blog/engineering/arcticswarm-hybrid-deep-research/">ArcticSwarm engineering article</a> &middot; <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-cowork#deep-research">CoWork Deep Research</a> &middot; <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-router">Agent router</a></p>
+      <p class="docs"><a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-cowork#deep-research">CoWork Deep Research</a> &middot; <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-router">Agent router</a></p>
     </section>
 
     <section id="scheduled-orchestration">

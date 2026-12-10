@@ -21,11 +21,10 @@ def main():
                          "Code snippets are abbreviated and illustrative, not executed. Pages are CSS-only radio tabs.",
         "sections": [
             {"id": "fan-out-and-fan-in", "title": "Page 1 · The one picture"},
-            {"id": "orchestration-choices", "title": "Page 1 · Some design criteria"},
             {"id": "architecture-choice", "title": "Page 1 · Choose the pattern"},
             {"id": "where-it-runs", "title": "Page 1 · Where multi-agents run"},
             {"id": "orchestration-glossary", "title": "Page 1 · Words you will hear"},
-            {"id": "page2-persona", "title": "Page 2 · Persona: Data Analyst"},
+            {"id": "page2-persona", "title": "Page 2 · Use Multi-Agent Patterns with Snowflake Cortex Agents"},
             {"id": "platform-comparison", "title": "Page 2 · How the orchestrator reaches its sub-agents"},
             {"id": "spawn-parallel", "title": "Page 2 · Spawning, sub-agents and parallel runs", "dataSources": [
                 {"type": "url", "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-run"},
@@ -34,7 +33,6 @@ def main():
             ]},
             {"id": "runtime", "title": "Page 2 · What happens at runtime?"},
             {"id": "cowork-multi-agents", "title": "Page 2 · CoWork and multi-agents", "dataSources": [
-                {"type": "url", "url": "https://www.snowflake.com/en/blog/engineering/arcticswarm-hybrid-deep-research/"},
                 {"type": "url", "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-cowork#deep-research"},
                 {"type": "url", "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-router"},
             ]},
